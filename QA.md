@@ -30,7 +30,21 @@ Served this folder on loopback port 8767 and exercised the actual controls:
 | Submit a different reference with rule disabled | No inherited send, provider or mailbox evidence |
 | Reset lab | No active record; initial empty state restored |
 
-Desktop rendering was visually inspected. Screenshots and UI readbacks stay outside this public package. A full-page screenshot attempt timed out; a normal viewport capture succeeded. Mobile breakpoints, assistive technology, other browsers and real integrations have not been verified.
+Desktop rendering was visually inspected in the original pass. Screenshots and UI readbacks stay outside this public package. A full-page screenshot attempt timed out; a normal viewport capture succeeded.
+
+### Cloud responsive check, 10 December 2026
+
+Ran the same 16 model tests and console walkthrough on Node.js 24.22.3. Served a Git archive of the lab on loopback, then exercised both workflows with Chromium keyboard controls at 320, 390, 760, 761, 768, 820, 900, 901 and 1280 CSS pixels. The browser checks observed only local GET requests for the lab files.
+
+Before the layout fix, the CRM sample expanded the viewport at 320 pixels. A valid reference of 64 uppercase `W` characters extended both lab pages past the screen edge. To reproduce the corrected case in either lab, submit that reference and check that the full saved reference wraps while the table, form controls and evidence panel fit the viewport. The sample and long-reference results fit at all nine widths.
+
+The checks covered CRM replay and conflict without changing existing rows, the disabled and enable-only notification states, explicit simulated acceptance with the mailbox still unchecked, separate mailbox inspection, repeated retry preserving its message ID, a clean second reference, reset, and reload. Eight automated axe scans across four widths found no violations in the exercised states. Assistive technology, other browsers and real integrations remain outside this check.
+
+### Enlarged text, 12 December 2026
+
+At 320 CSS pixels, doubling the form lab heading from 30 to 60 pixels widened the page to 338 pixels in Chromium and Firefox. Allowing the heading to wrap kept the page at 320 pixels.
+
+To check reflow, submit a 64-character reference in each lab at the nine widths above. Check the default size, a 200% root font size, then a separate pass doubling each element’s original computed font size. The last pass includes headings sized in pixels. All 108 combinations fit the viewport in Chromium and Firefox.
 
 ## Verification scope
 
