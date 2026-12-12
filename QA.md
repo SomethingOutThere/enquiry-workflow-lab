@@ -40,6 +40,12 @@ Before the layout fix, the CRM sample expanded the viewport at 320 pixels. A val
 
 The checks covered CRM replay and conflict without changing existing rows, the disabled and enable-only notification states, explicit simulated acceptance with the mailbox still unchecked, separate mailbox inspection, repeated retry preserving its message ID, a clean second reference, reset, and reload. Eight automated axe scans across four widths found no violations in the exercised states. Assistive technology, other browsers and real integrations remain outside this check.
 
+### Enlarged text, 12 December 2026
+
+At 320 CSS pixels, doubling the form lab heading from 30 to 60 pixels widened the page to 338 pixels in Chromium and Firefox. Allowing the heading to wrap kept the page at 320 pixels.
+
+To check reflow, submit a 64-character reference in each lab at the nine widths above. Check the default size, a 200% root font size, then a separate pass doubling each element’s original computed font size. The last pass includes headings sized in pixels. All 108 combinations fit the viewport in Chromium and Firefox.
+
 ## Verification scope
 
 The tests and browser checks establish behavior of the supplied local simulation. They do not validate production reliability, delivery, concurrency, accessibility conformance, security or business outcomes. See `docs/limitations.md` before adapting the code.
